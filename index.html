@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>dg</title>
+  <meta name="description" content="Doug's personal site: logs, projects and the Uber Azeroth summoning service. Coming soon.">
+  <meta name="theme-color" content="#0a0b0e">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0b0e'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='-apple-system,Segoe UI,sans-serif' font-size='34' font-weight='700' fill='%23f2f2f4'%3Edg%3C/text%3E%3C/svg%3E">
+  <style>
+    /* Temporary coming-soon page. The real design system arrives in Milestone 1. */
+    :root {
+      --bg: #0a0b0e;
+      --text: #f2f2f4;
+      --muted: rgba(242, 242, 244, 0.55);
+      --glass: rgba(255, 255, 255, 0.06);
+      --glass-edge: rgba(255, 255, 255, 0.14);
+    }
+    * { box-sizing: border-box; margin: 0; }
+    html, body { height: 100%; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      padding: env(safe-area-inset-top) 1.5rem env(safe-area-inset-bottom);
+    }
+    /* One slow, soft light drifting behind the content: a hint of the video-and-glass look to come. */
+    .light {
+      position: fixed;
+      width: 70vmax; height: 70vmax;
+      left: 50%; top: 50%;
+      translate: -50% -50%;
+      background: radial-gradient(circle, rgba(140, 110, 255, 0.22), transparent 60%);
+      filter: blur(40px);
+      animation: drift 18s ease-in-out infinite alternate;
+      pointer-events: none;
+    }
+    @keyframes drift {
+      from { transform: translate(-12%, -8%) scale(1); }
+      to   { transform: translate(14%, 10%) scale(1.15); }
+    }
+    main { position: relative; text-align: center; }
+    /* The dg logo is drawn as vector shapes (SVG) so it looks identical on every device. */
+    .logo { color: var(--text); line-height: 0; }
+    .logo svg { width: clamp(9rem, 42vw, 15rem); height: auto; overflow: visible; }
+    .logo .dot { fill: rgb(160, 135, 255); }
+    p.lede {
+      margin-top: 1.25em;
+      color: var(--muted);
+      font-size: clamp(1rem, 3.6vw, 1.2rem);
+      line-height: 1.5;
+      max-width: 30ch;
+      margin-inline: auto;
+    }
+    .status {
+      display: inline-block;
+      margin-top: 2.25rem;
+      padding: 0.6rem 1.1rem;
+      font-size: 0.8rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      border: 1px solid var(--glass-edge);
+      border-radius: 999px;
+      background: var(--glass);
+      -webkit-backdrop-filter: blur(16px) saturate(160%);
+      backdrop-filter: blur(16px) saturate(160%);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .light { animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="light" aria-hidden="true"></div>
+  <main>
+    <h1 class="logo">
+      <svg viewBox="0 0 200 160" role="img" aria-labelledby="logo-title">
+        <title id="logo-title">dg</title>
+        <g fill="none" stroke="currentColor" stroke-width="14" stroke-linecap="round">
+          <!-- d: round bowl + tall stem -->
+          <circle cx="40" cy="70" r="26"/>
+          <path d="M66 12 V96"/>
+          <!-- g: round bowl, ear, and a closed round loop underneath -->
+          <circle cx="126" cy="70" r="26"/>
+          <path d="M146 52 L164 44"/>
+          <ellipse cx="126" cy="126" rx="30" ry="20"/>
+        </g>
+        <circle class="dot" cx="186" cy="89" r="9"/>
+      </svg>
+    </h1>
+    <p class="lede">Logs, projects and the Uber&nbsp;Azeroth summoning service.</p>
+    <p class="status">Under construction</p>
+  </main>
+</body>
+</html>
