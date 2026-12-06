@@ -6,6 +6,7 @@ Format based on [Keep a Changelog](https://keepachangelog.com/).
 ## [Unreleased]
 
 ### Added
+- 2026-12-06 — Repository made public and GitHub Pages switched on; first deployment succeeded.
 - 2026-12-06 — Project moved to a fresh repository, `dgsite`.
 - 2026-12-06 — Coming-soon page (`index.html`) with the "dg" SVG logo and the
   tagline "Logs, projects and the Uber Azeroth summoning service."

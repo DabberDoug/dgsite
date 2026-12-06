@@ -11,7 +11,7 @@ direction and architecture are agreed (Milestone 0).
 
 - ✅ Start fresh in a brand-new repository, `dgsite`
 - ✅ Create project documents (README, ROADMAP, CHANGELOG, CLAUDE.md)
-- ✅ Hosting: GitHub Pages on the free address; launch early with a coming-soon page
+- ✅ Hosting: GitHub Pages on the free address; coming-soon page deployed to https://dabberdoug.github.io/dgsite/
 - 🔄 Interview: audience, visual direction, content, features
 - ⏳ Agree design direction (moodboard + written art direction)
 - ⏳ Agree architecture (tools, folder structure, where content lives, hosting)
@@ -88,7 +88,7 @@ direction and architecture are agreed (Milestone 0).
 
 
 - Custom domain (later)
-- Repository must be public for free GitHub Pages
+
 - Which projects can be shown publicly?
 - "Request a summon" box: how a website name entry reaches the warlock in-game (see discussion 2026-12-06)
 - Warlock character name, realm and faction for Uber Azeroth
