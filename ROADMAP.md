@@ -13,6 +13,7 @@ direction and architecture are agreed (Milestone 0).
 - ✅ Create project documents (README, ROADMAP, CHANGELOG, CLAUDE.md)
 - ✅ Hosting: GitHub Pages on the free address; coming-soon page deployed to https://dabberdoug.github.io/dgsite/
 - 🔄 Interview: audience, visual direction, content, features
+- ✅ Layout & navigation agreed; clickable prototype at `/prototype/`
 - ⏳ Agree design direction (moodboard + written art direction)
 - ⏳ Agree architecture (tools, folder structure, where content lives, hosting)
 - ⏳ Final milestone plan
@@ -50,7 +51,7 @@ direction and architecture are agreed (Milestone 0).
 ## Milestone 6 — Uber Azeroth (summoning service) page ⏳
 
 - Service description: summons to Kargath, Badlands
-- "Request a summon" box (approach under discussion; see open questions)
+- Copy-to-chat whisper line (prototyped)
 
 ## Milestone 7 — "How this was built" ⏳
 
@@ -79,6 +80,12 @@ direction and architecture are agreed (Milestone 0).
 | 2026-12-06 | The summoning addon is **Summon Ledger**, self-built with Claude on the owner's PC. It will also be featured as a project | Owner's own work; strong portfolio piece |
 | 2026-12-06 | Site identity is **Doug**; "DabberDoug" is retired. Summoning service is branded **Uber Azeroth** | From interview |
 | 2026-12-06 | Brand mark is **dg**: custom SVG logo with a round-bottomed (closed loop) "g". Tagline leads with "Logs" instead of "Gaming" | Owner's direction; SVG looks identical on every device, unlike fonts |
+| 2026-12-06 | **One fixed page, no page scrolling.** Views (home, Get A Summon, Logs, Projects) slide sideways inside the screen | Owner's direction; app-like feel |
+| 2026-12-06 | Floating glass **tab bar at the bottom** on all screen sizes; small dg logo top-left returns home | Thumb reach on iPhone; one component for every screen |
+| 2026-12-06 | Tall content scrolls **inside its glass panel only** | Nothing is ever cut off while the page stays fixed |
+| 2026-12-06 | Each view has its own link (`#summon`, `#logs`, `#projects`); swipe between views on touch screens | Shareable links, working back button |
+| 2026-12-06 | Background video will be **pre-blurred before upload**, not blurred live by the browser | Much cheaper for phones; same look |
+| 2026-12-06 | "Get A Summon" = a ready-made whisper (`summon to kargath please`) with a Copy button; **no name box** | The whisper's sender is who the addon invites, so a name box would do nothing |
 | 2026-12-06 | Host on **GitHub Pages**, free github.io address for now; launch a coming-soon page first | Free, already on GitHub; proves publishing works before design work |
 | 2026-12-06 | Pages publishes from the `main` branch (root folder) with `.nojekyll` | Simplest setup: what is on `main` is what is live |
 | 2026-12-06 | Summon Ledger code now lives at DabberDoug/SummonLedger (private). Summons are paid in gold, tracked by the addon | Backup, portfolio, integration |
@@ -90,6 +97,5 @@ direction and architecture are agreed (Milestone 0).
 - Custom domain (later)
 
 - Which projects can be shown publicly?
-- "Request a summon" box: how a website name entry reaches the warlock in-game (see discussion 2026-12-06)
 - Warlock character name, realm and faction for Uber Azeroth
 - Tooling: Bootstrap, plain modern CSS, or a lightweight site generator?

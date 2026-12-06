@@ -1,0 +1,195 @@
+/* ==========================================================================
+   dg prototype styles
+   Sections: 1 tokens · 2 base · 3 backdrop · 4 track & views · 5 glass
+             6 content · 7 summon form · 8 tab bar · 9 reduced motion
+   ========================================================================== */
+
+/* 1. Design tokens: change the look here, in one place. */
+:root {
+  --bg: #0a0b0e;
+  --text: #f2f2f4;
+  --muted: rgba(242, 242, 244, 0.6);
+  --faint: rgba(242, 242, 244, 0.12);
+  --accent: #a087ff;
+
+  --glass-fill: rgba(255, 255, 255, 0.07);
+  --glass-edge: rgba(255, 255, 255, 0.16);
+  --glass-blur: blur(22px) saturate(170%);
+
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);   /* fast start, soft landing */
+  --slide: 650ms;
+
+  --tabbar-space: calc(5.5rem + env(safe-area-inset-bottom));
+  --top-space: calc(4.5rem + env(safe-area-inset-top));
+}
+
+/* 2. Base: the page itself never scrolls. */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; overflow: hidden; overscroll-behavior: none; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+a { color: inherit; text-decoration: none; }
+
+/* 3. Backdrop (placeholder for the blurred video).
+      Soft gradients, no live blur filter, so it stays cheap to animate. */
+.backdrop { position: fixed; inset: 0; overflow: hidden; }
+.blob {
+  position: absolute;
+  width: 80vmax; height: 80vmax;
+  border-radius: 50%;
+  opacity: 0.55;
+  animation: drift 22s var(--ease) infinite alternate;
+}
+.blob-1 { background: radial-gradient(circle, #5b3fd6 0%, transparent 62%); left: -30vmax; top: -25vmax; }
+.blob-2 { background: radial-gradient(circle, #1f6f8b 0%, transparent 62%); right: -35vmax; bottom: -30vmax; animation-duration: 28s; }
+.blob-3 { background: radial-gradient(circle, #8a2f6b 0%, transparent 62%); left: 20vmax; bottom: -45vmax; animation-duration: 34s; opacity: 0.35; }
+@keyframes drift {
+  from { transform: translate(0, 0) scale(1); }
+  to   { transform: translate(12vmax, 8vmax) scale(1.2); }
+}
+
+/* 4. Track & views: four full-screen views in a row; --index picks which one shows. */
+.track {
+  position: fixed; inset: 0;
+  display: flex;
+  transform: translateX(calc(var(--index, 0) * -100%));
+  transition: transform var(--slide) var(--ease);
+  touch-action: pan-y;            /* horizontal swipes come to our script */
+}
+.no-anim .track, .no-anim .tab-lens { transition: none !important; }
+.view {
+  flex: 0 0 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  padding: var(--top-space) 1.25rem var(--tabbar-space);
+  transition: opacity var(--slide) var(--ease), filter var(--slide) var(--ease);
+}
+.view[inert] { opacity: 0.25; filter: blur(6px); }
+
+/* 5. Glass: the one reusable surface. Used sparingly: panel + tab bar. */
+.glass {
+  background: var(--glass-fill);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-edge);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),   /* top highlight */
+    0 20px 60px rgba(0, 0, 0, 0.35);           /* soft lift */
+}
+.panel {
+  width: min(100%, 36rem);
+  max-height: 100%;
+  overflow-y: auto;                 /* only the panel scrolls, never the page */
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  border-radius: 28px;
+  padding: clamp(1.5rem, 5vw, 2.5rem);
+}
+
+/* 6. Content */
+.hero-logo { line-height: 0; text-align: center; }
+.hero-logo svg { width: clamp(9rem, 42vw, 15rem); height: auto; overflow: visible; }
+.view-home { align-content: center; gap: 1.5rem; text-align: center; }
+.lede { color: var(--muted); font-size: clamp(1rem, 3.6vw, 1.2rem); line-height: 1.5; max-width: 30ch; }
+
+.corner-logo {
+  position: fixed; z-index: 3;
+  top: calc(1rem + env(safe-area-inset-top)); left: 1.25rem;
+  color: var(--text);
+  opacity: 0; pointer-events: none;
+  transition: opacity 400ms var(--ease);
+}
+.corner-logo svg { width: 3.25rem; height: auto; overflow: visible; display: block; }
+body:not([data-view="home"]) .corner-logo { opacity: 1; pointer-events: auto; }
+
+.eyebrow { font-size: 0.75rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); }
+h2 { font-size: clamp(1.9rem, 7vw, 2.6rem); letter-spacing: -0.03em; line-height: 1.05; margin: 0.4rem 0 0.8rem; }
+.muted { color: var(--muted); line-height: 1.55; }
+.muted strong { color: var(--text); font-weight: 600; }
+
+.rows { list-style: none; margin-top: 1.25rem; }
+.rows li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.15rem 1rem;
+  padding: 0.95rem 0;
+  border-top: 1px solid var(--faint);
+}
+.row-main { font-weight: 600; }
+.row-sub { grid-column: 1; color: var(--muted); font-size: 0.9rem; line-height: 1.4; }
+.row-end { grid-column: 2; grid-row: 1 / span 2; align-self: center; color: var(--muted); font-size: 0.85rem; font-variant-numeric: tabular-nums; }
+
+/* 7. Summon form */
+.whisper {
+  display: flex; align-items: center; gap: 0.75rem;
+  margin-top: 1.5rem;
+  padding: 0.6rem 0.6rem 0.6rem 1rem;
+  border-radius: 14px;
+  background: rgba(0, 0, 0, 0.3);
+}
+.whisper code {
+  flex: 1; min-width: 0;
+  font: 0.9rem ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+.btn {
+  font: inherit; font-weight: 600; font-size: 0.9rem;
+  color: var(--bg); background: var(--text);
+  border: 0; border-radius: 999px;
+  padding: 0.6rem 1.1rem;
+  cursor: pointer;
+}
+.btn:active { transform: scale(0.96); }
+.hint { min-height: 1.4em; margin-top: 0.6rem; font-size: 0.85rem; color: var(--accent); }
+
+/* 8. Floating glass tab bar with a sliding "lens" behind the active tab. */
+.tabbar {
+  position: fixed; z-index: 3;
+  left: 50%; bottom: calc(1rem + env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  display: flex;
+  padding: 0.35rem;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.tab {
+  position: relative; z-index: 1;
+  padding: 0.75rem clamp(0.8rem, 3.5vw, 1.25rem);
+  font-size: clamp(0.85rem, 3.4vw, 0.95rem);
+  font-weight: 500;
+  color: var(--muted);
+  border-radius: 999px;
+  transition: color 300ms var(--ease);
+}
+.tab[aria-current="page"] { color: var(--text); }
+.tab:focus-visible, .corner-logo:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.tab-lens {
+  position: absolute;
+  top: 0.35rem; bottom: 0.35rem;
+  left: var(--lens-x, 0); width: var(--lens-w, 0);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  opacity: var(--lens-on, 0);
+  transition: left var(--slide) var(--ease), width var(--slide) var(--ease), opacity 300ms var(--ease);
+}
+
+.proto-flag {
+  position: fixed; z-index: 3;
+  top: calc(1.4rem + env(safe-area-inset-top)); right: 1.25rem;
+  font-size: 0.7rem; letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* 9. Reduced motion: swap slides for instant changes; stop the drifting backdrop. */
+@media (prefers-reduced-motion: reduce) {
+  .blob { animation: none; }
+  .track, .tab-lens, .view { transition: none; }
+}

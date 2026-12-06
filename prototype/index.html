@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>dg — prototype</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0a0b0e">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body data-view="home">
+
+  <!-- The dg logo, drawn once and reused wherever <use href="#dg-logo"> appears. -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="dg-logo" viewBox="0 0 200 160">
+      <g fill="none" stroke="currentColor" stroke-width="14" stroke-linecap="round">
+        <circle cx="40" cy="70" r="26"/><path d="M66 12 V96"/>
+        <circle cx="126" cy="70" r="26"/><path d="M146 52 L164 44"/>
+        <ellipse cx="126" cy="126" rx="30" ry="20"/>
+      </g>
+      <circle cx="186" cy="89" r="9" fill="var(--accent)"/>
+    </symbol>
+  </svg>
+
+  <!-- PLACEHOLDER background: soft drifting colour. Will be replaced by pre-blurred gameplay video. -->
+  <div class="backdrop" aria-hidden="true">
+    <span class="blob blob-1"></span><span class="blob blob-2"></span><span class="blob blob-3"></span>
+  </div>
+
+  <!-- Small logo, top-left, shown on every tab. Tapping it goes home. -->
+  <a class="corner-logo" href="#home" aria-label="dg — home">
+    <svg viewBox="0 0 200 160"><use href="#dg-logo"/></svg>
+  </a>
+
+  <!-- The four views sit side by side; the track slides to show one at a time. -->
+  <main class="track" id="track">
+
+    <section class="view view-home" id="view-home" aria-label="Home">
+      <h1 class="hero-logo"><svg viewBox="0 0 200 160" role="img" aria-label="dg"><use href="#dg-logo"/></svg></h1>
+      <p class="lede">Logs, projects and the Uber&nbsp;Azeroth summoning service.</p>
+    </section>
+
+    <section class="view" id="view-summon" aria-labelledby="h-summon">
+      <div class="glass panel">
+        <p class="eyebrow">Uber Azeroth</p>
+        <h2 id="h-summon">Get a summon</h2>
+        <p class="muted">Summons to <strong>Kargath, Badlands</strong>. Copy this line, paste it into WoW chat on the character you want summoned, and you'll be invited automatically.</p>
+
+        <div class="whisper">
+          <code id="whisper-line">/w Warlockname summon to kargath please</code>
+          <button class="btn" id="copy-btn" type="button">Copy</button>
+        </div>
+        <p class="hint" id="copy-status" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section class="view" id="view-logs" aria-labelledby="h-logs">
+      <div class="glass panel">
+        <p class="eyebrow">Archive</p>
+        <h2 id="h-logs">Logs</h2>
+        <p class="muted">Placeholder entries. Real Warcraft Logs links coming soon.</p>
+        <ol class="rows">
+          <li><span class="row-main">Character one</span><span class="row-sub">Warlock · Wrath of the Lich King</span><span class="row-end">—</span></li>
+          <li><span class="row-main">Character two</span><span class="row-sub">Priest · Wrath of the Lich King</span><span class="row-end">—</span></li>
+          <li><span class="row-main">Character three</span><span class="row-sub">Mage · Classic</span><span class="row-end">—</span></li>
+          <li><span class="row-main">Character four</span><span class="row-sub">Rogue · Classic</span><span class="row-end">—</span></li>
+          <li><span class="row-main">Character five</span><span class="row-sub">Warrior · The Burning Crusade</span><span class="row-end">—</span></li>
+          <li><span class="row-main">Character six</span><span class="row-sub">Druid · Classic</span><span class="row-end">—</span></li>
+          <li><span class="row-main">Character seven</span><span class="row-sub">Hunter · Wrath of the Lich King</span><span class="row-end">—</span></li>
+          <li><span class="row-main">Character eight</span><span class="row-sub">Shaman · The Burning Crusade</span><span class="row-end">—</span></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="view" id="view-projects" aria-labelledby="h-projects">
+      <div class="glass panel">
+        <p class="eyebrow">Work</p>
+        <h2 id="h-projects">Projects</h2>
+        <ol class="rows">
+          <li><span class="row-main">Summon Ledger</span><span class="row-sub">WoW addon · runs a summoning business: finds requests, invites, queues, tracks gold</span><span class="row-end">Lua</span></li>
+          <li><span class="row-main">dg</span><span class="row-sub">This site · planned and built with Claude</span><span class="row-end">HTML · CSS · JS</span></li>
+          <li><span class="row-main">Client website</span><span class="row-sub">Placeholder · paid project</span><span class="row-end">—</span></li>
+        </ol>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Floating glass tab bar. Plain links, so they still work without JavaScript. -->
+  <nav class="tabbar glass" aria-label="Sections">
+    <span class="tab-lens" aria-hidden="true"></span>
+    <a class="tab" href="#summon" data-view="summon">Get A Summon</a>
+    <a class="tab" href="#logs" data-view="logs">Logs</a>
+    <a class="tab" href="#projects" data-view="projects">Projects</a>
+  </nav>
+
+  <p class="proto-flag">Prototype</p>
+</body>
+</html>
