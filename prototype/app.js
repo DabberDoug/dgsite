@@ -4,7 +4,7 @@
    3. Summon line: copy the whisper that the Summon Ledger addon answers */
 
 const VIEWS = ['home', 'summon', 'logs', 'projects'];
-const WARLOCK = 'Warlockname';            // PLACEHOLDER: the warlock's character name
+const WARLOCK = 'Uberazeroth';            // the warlock's character name (to confirm)
 
 const body = document.body;
 const track = document.getElementById('track');
@@ -52,22 +52,30 @@ body.classList.add('no-anim');
 show(currentView());
 requestAnimationFrame(() => requestAnimationFrame(() => body.classList.remove('no-anim')));
 
-/* ---------- 2. Swipe ---------- */
+/* ---------- 2. Swipe ----------
+   iPhone Safari sometimes "cancels" a touch inside a scrollable panel instead
+   of ending it. So we remember the last finger position as it moves, and judge
+   the swipe on either ending: touchend or touchcancel. */
 
-let start = null;
-track.addEventListener('touchstart', e => {
+let start = null, last = null;
+window.addEventListener('touchstart', e => {
+  if (e.touches.length !== 1) { start = null; return; }
   const t = e.touches[0];
-  start = e.touches.length === 1 ? { x: t.clientX, y: t.clientY } : null;
+  start = last = { x: t.clientX, y: t.clientY };
 }, { passive: true });
-track.addEventListener('touchend', e => {
+window.addEventListener('touchmove', e => {
+  if (start) { const t = e.touches[0]; last = { x: t.clientX, y: t.clientY }; }
+}, { passive: true });
+function finishSwipe() {
   if (!start) return;
-  const t = e.changedTouches[0];
-  const dx = t.clientX - start.x, dy = t.clientY - start.y;
+  const dx = last.x - start.x, dy = last.y - start.y;
   start = null;
-  if (Math.abs(dx) < 60 || Math.abs(dx) < Math.abs(dy) * 1.5) return;   // not a clear sideways swipe
+  if (Math.abs(dx) < 50 || Math.abs(dx) < Math.abs(dy) * 1.5) return;   // not a clear sideways swipe
   const i = VIEWS.indexOf(currentView()) + (dx < 0 ? 1 : -1);
   if (i >= 0 && i < VIEWS.length) location.hash = VIEWS[i];
-}, { passive: true });
+}
+window.addEventListener('touchend', finishSwipe, { passive: true });
+window.addEventListener('touchcancel', finishSwipe, { passive: true });
 
 /* ---------- 3. Summon line ---------- */
 

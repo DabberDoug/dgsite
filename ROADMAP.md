@@ -50,7 +50,7 @@ direction and architecture are agreed (Milestone 0).
 
 ## Milestone 6 — Uber Azeroth (summoning service) page ⏳
 
-- Service description: summons to Kargath, Badlands
+- Service description: summons to Kargath, Badlands, **2 gold** per summon
 - Copy-to-chat whisper line (prototyped)
 
 ## Milestone 7 — "How this was built" ⏳
@@ -97,5 +97,5 @@ direction and architecture are agreed (Milestone 0).
 - Custom domain (later)
 
 - Which projects can be shown publicly?
-- Warlock character name, realm and faction for Uber Azeroth
+- Confirm warlock character spelling (`Uberazeroth`; WoW names cannot contain spaces)
 - Tooling: Bootstrap, plain modern CSS, or a lightweight site generator?

@@ -87,6 +87,7 @@ a { color: inherit; text-decoration: none; }
   max-height: 100%;
   overflow-y: auto;                 /* only the panel scrolls, never the page */
   overscroll-behavior: contain;
+  touch-action: pan-y;              /* panel scrolls up/down; sideways is a swipe */
   -webkit-overflow-scrolling: touch;
   border-radius: 28px;
   padding: clamp(1.5rem, 5vw, 2.5rem);
